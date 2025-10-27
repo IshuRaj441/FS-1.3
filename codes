@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --header-bg: #222;
+      --sidebar-bg: #444;
+      --main-bg: #181818;
+      --footer-bg: #222;
+      --text-main: #fff;
+      --text-link: #bdb2ff;
+      --main-content: #e2e2e2;
+    }
+    [data-theme="light"] {
+      --header-bg: #f8f8f8;
+      --sidebar-bg: #e2e2e2;
+      --main-bg: #fff;
+      --footer-bg: #f8f8f8;
+      --text-main: #191919;
+      --text-link: #3f51b5;
+      --main-content: #333;
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--main-bg);
+      color: var(--text-main);
+      transition: background 0.3s, color 0.3s;
+    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-areas: 
+        "header header"
+        "sidebar main"
+        "footer footer";
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: 64px 1fr 36px;
+      min-height: 100vh;
+    }
+    .header {
+      grid-area: header;
+      background: var(--header-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .header-title {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .theme-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+    }
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--sidebar-bg);
+      padding: 22px 14px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar li {
+      margin-bottom: 14px;
+    }
+    .sidebar a {
+      color: var(--text-link);
+      text-decoration: none;
+      font-size: 1em;
+      transition: color 0.2s;
+    }
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+    .main {
+      grid-area: main;
+      background: var(--main-bg);
+      padding: 28px 32px;
+      min-height: 300px;
+      transition: background 0.3s;
+    }
+    .footer {
+      grid-area: footer;
+      background: var(--footer-bg);
+      text-align: center;
+      padding: 10px 0 8px 0;
+      font-size: 0.97em;
+      color: var(--text-main);
+    }
+    @media (max-width: 700px) {
+      .dashboard-grid {
+        grid-template-areas:
+          "header"
+          "main"
+          "sidebar"
+          "footer";
+        grid-template-columns: 1fr;
+        grid-template-rows: 58px 1fr auto 36px;
+      }
+      .sidebar {
+        padding: 12px;
+        min-width: 0;
+      }
+      .main {
+        padding: 20px 10px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="dashboard-grid">
+    <div class="header">
+      <div class="header-title">Admin Dashboard</div>
+      <label class="theme-switch">
+        <input type="checkbox" id="theme-toggle" checked>
+        Dark Mode
+      </label>
+    </div>
+    <nav class="sidebar">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Users</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+    <main class="main">
+      <h2>Welcome, Admin!</h2>
+      <p>This is the main content area. Add charts, tables, or reports here.</p>
+    </main>
+    <footer class="footer">
+      &copy; 2025 Admin Panel
+    </footer>
+  </div>
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    toggle.addEventListener('change', () => {
+      body.setAttribute('data-theme', toggle.checked ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
