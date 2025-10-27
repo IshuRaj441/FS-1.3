@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Banking UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #f2f2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .bank-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(60,60,80,0.09);
+      padding: 2.5rem 2rem 2rem 2rem;
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .balance {
+      color: #25882d;
+      font-size: 2.1em;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      margin-top: 0.2rem;
+    }
+    .bank-btn {
+      width: 95%;
+      border: none;
+      border-radius: 7px;
+      font-size: 1.08em;
+      font-weight: 500;
+      margin: 0.45rem 0;
+      padding: 16px 0;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    .deposit {
+      background: #35bb4a;
+    }
+    .deposit:hover {
+      background: #249d33;
+    }
+    .withdraw {
+      background: #e14a43;
+    }
+    .withdraw:hover {
+      background: #b93933;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 500px) {
+      .bank-card {
+        width: 95vw;
+        padding: 1.1rem 0.5rem 1.7rem 0.5rem;
+      }
+      .balance {
+        font-size: 1.3em;
+      }
+      .bank-btn {
+        font-size: 1em;
+        padding: 12px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bank-card">
+    <div class="balance">$0</div>
+    <button class="bank-btn deposit">Deposit</button>
+    <button class="bank-btn withdraw">Withdraw</button>
+  </div>
+</body>
+</html>
